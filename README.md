@@ -19,6 +19,22 @@ This project explores Spotify audio features using regression models in Python. 
 * **Top Predictors:** `loudness` and `acousticness` are the most dominant features driving song energy.
 * **Business Threshold:** Tightening the warning band to `0.40 – 0.75` increases recall to **0.90**, minimizing the risk of unsuitable songs slipping into the playlist.
 
+### How to Download & Run
+1. **Clone the repository** (or click `Code` → `Download ZIP` and extract it):
+   ```bash
+   git clone [https://github.com/Ardaka19/acm465-spotify-regression.git](https://github.com/Ardaka19/acm465-spotify-regression.git)
+   cd acm465-spotify-regression
+   ```
+2. **Install required Python libraries** (Python 3.8+ recommended):
+   ```bash
+   pip install pandas numpy scikit-learn matplotlib
+   ```
+3. **Run the script:**
+   ```bash
+   python Spotify.py
+   ```
+   *(Make sure `dataset.csv` is in the same folder as `Spotify.py`.)*
+
 ---
 
 ## 🇹🇷 Türkçe
@@ -37,3 +53,19 @@ Bu proje, Python kullanarak Spotify ses özellikleri üzerinde regresyon modelle
 * **En İyi Model:** Random Forest, 5-katlı çapraz doğrulamada en düşük ortalama RMSE (**0.104**) ve en yüksek test **$R^2$ (0.835)** değerine ulaşarak Doğrusal Regresyon (0.130), Karar Ağacı (0.147) ve Baseline (0.257) modellerini geride bıraktı.
 * **En Etkili Özellikler:** Enerji tahmininde en belirleyici iki değişken `loudness` (ses yüksekliği) ve `acousticness` (akustiklik) oldu.
 * **İş Kararı:** Uyarı bandını `0.40 – 0.75` aralığına daraltmak yakalama oranını (recall) **0.90**'a çıkararak uygunsuz şarkıların çalma listesine sızma riskini en aza indirir.
+
+### Nasıl İndirilir ve Çalıştırılır?
+1. **Projeyi indirin** (veya sağ üstteki `Code` → `Download ZIP` ile indirip klasöre çıkarın):
+   ```bash
+   git clone [https://github.com/Ardaka19/acm465-spotify-regression.git](https://github.com/Ardaka19/acm465-spotify-regression.git)
+   cd acm465-spotify-regression
+   ```
+2. **Gerekli Python kütüphanelerini kurun** (Python 3.8+ önerilir):
+   ```bash
+   pip install pandas numpy scikit-learn matplotlib
+   ```
+3. **Kodu çalıştırın:**
+   ```bash
+   python Spotify.py
+   ```
+   *(Not: `dataset.csv` dosyasının `Spotify.py` ile aynı klasörde olduğundan emin olun.)*
