@@ -39,6 +39,12 @@ This project explores Spotify audio features using regression models in Python. 
 * **Python:** `3.14.6` (Anaconda)
 * **Libraries:** `pandas==3.0.6`, `numpy==2.4.6`, `scikit-learn==1.9.1`, `matplotlib==3.11.0`
 
+### Visual Results
+**Part B – Energy Prediction (Random Forest):**
+![Energy Prediction Results](images/energy_results.png)
+
+**Part A – Popularity Prediction (Random Forest):**
+![Popularity Prediction Results](images/popularity_results.png)
 ---
 
 ## 🇹🇷 Türkçe
@@ -77,3 +83,10 @@ Bu proje, Python kullanarak Spotify ses özellikleri üzerinde regresyon modelle
    ### Ortam ve Sürümler
 * **Python:** `3.14.6` (Anaconda)
 * **Kütüphaneler:** `pandas==3.0.6`, `numpy==2.4.6`, `scikit-learn==1.9.1`, `matplotlib==3.11.0`
+
+### Görsel Sonuçlar
+**Bölüm B – Enerji Tahmini (Random Forest):**
+![Enerji Tahmini Sonuçları](images/energy_results.png)
+
+**Bölüm A – Popülerlik Tahmini (Random Forest):**
+![Popülerlik Tahmini Sonuçları](images/popularity_results.png)
