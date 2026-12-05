@@ -1,4 +1,4 @@
-# ACM465 – Spotify Tracks Regression Analysis
+# YEDITEPE UNIVERSITY ACM465 – Spotify Tracks Regression Analysis Project
 
 **Author:** Arda Kalkan  
 
