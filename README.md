@@ -35,6 +35,10 @@ This project explores Spotify audio features using regression models in Python. 
    ```
    *(Make sure `dataset.csv` is in the same folder as `Spotify.py`.)*
 
+   ### Environment & Versions
+* **Python:** `3.14.6` (Anaconda)
+* **Libraries:** `pandas==3.0.6`, `numpy==2.4.6`, `scikit-learn==1.9.1`, `matplotlib==3.11.0`
+
 ---
 
 ## 🇹🇷 Türkçe
@@ -69,3 +73,7 @@ Bu proje, Python kullanarak Spotify ses özellikleri üzerinde regresyon modelle
    python Spotify.py
    ```
    *(Not: `dataset.csv` dosyasının `Spotify.py` ile aynı klasörde olduğundan emin olun.)*
+
+   ### Ortam ve Sürümler
+* **Python:** `3.14.6` (Anaconda)
+* **Kütüphaneler:** `pandas==3.0.6`, `numpy==2.4.6`, `scikit-learn==1.9.1`, `matplotlib==3.11.0`
