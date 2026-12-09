@@ -4,6 +4,9 @@
 
 ## 🇬🇧 English
 
+### WARNING!
+Since this is my first project in this field, please keep in mind that there might be a few errors.
+
 ### Project Overview
 This project explores Spotify audio features using regression models in Python. It consists of two main parts:
 1. **Part A – Popularity Prediction:** Tested whether a song's popularity can be predicted solely from its audio features. The results showed a weak relationship (Random Forest $R^2 = 0.114$), proving that external factors (marketing, artist fame, trends) matter much more than audio metrics alone.
@@ -48,6 +51,9 @@ This project explores Spotify audio features using regression models in Python. 
 ---
 
 ## 🇹🇷 Türkçe
+
+### DİKKAT!
+Bu proje benim bu alanda yaptığım ilk projedir bu nedenle hatalar bulunabileceğini dikkate alın.
 
 ### Proje Özeti
 Bu proje, Python kullanarak Spotify ses özellikleri üzerinde regresyon modelleri geliştirmeyi amaçlar ve iki ana bölümden oluşur:
