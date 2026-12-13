@@ -5,19 +5,19 @@
 ## 🇬🇧 English
 
 ### Project Overview
-This project explores Spotify audio features using leakage-free regression pipelines (`scikit-learn`) in Python. It consists of two main parts:
-1. **Part A – Popularity Prediction:** Tested whether a song's popularity can be predicted from its audio features and genre (`track_genre`, `explicit`, one-hot encoded `key` & `time_signature`). Even with genre included, test performance peaks at **$R^2 = 0.332$** (`HistGradientBoosting`, RMSE `16.789`) — and **$R^2 = 0.401$** when excluding zero-inflated tracks (`popularity == 0`, 10.7% of the sample) — showing that external factors (artist fame, marketing, viral trends) remain dominant.
-2. **Part B – Energy Prediction (Cafe Playlist Control):** Shifted the target to `energy` (using only audio/track metadata — excluding `popularity` so new/unreleased tracks can be scored) to build an automated filter for daytime cafe playlists. The goal is to keep songs within a balanced `0.30 – 0.85` energy range so the atmosphere is neither too sleepy nor too disruptive.
+This project explores Spotify audio features using the 8-section regression workflow (`ACM 465 · Assignment 2`) in Python. It consists of two parts:
+1. **Part A – Popularity Prediction:** Tested whether a song's popularity can be predicted solely from its 13 numeric audio features. The weak result (Random Forest **$R^2 = 0.114$**, RMSE `19.333`, with 10.7% of tracks at `popularity == 0`) confirms that external factors (marketing, artist fame, trends) dominate over audio metrics alone.
+2. **Part B – Energy Prediction (Cafe Playlist Control):** Shifted the target to `energy` using only the 12 physical audio features (excluding `popularity` so new/unreleased songs can also be evaluated) to build an automated daytime cafe playlist filter. The goal is to keep tracks within a balanced `0.30 – 0.85` energy range so the atmosphere is neither too sleepy nor too disruptive.
 
 ### Dataset
 * **Source:** [Spotify Tracks Dataset on Kaggle](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset) (by Maharshi Pandya)
-* **Size & Sampling:** `114,000` raw rows across `114` genres → deduplicated by `track_id` to `89,741` unique tracks → `10,000` random sample (`random_state=17`) used for fast, reproducible training and 5-fold CV.
-* **Validation:** Random 75/25 train-test split (`7,500` train / `2,500` test) and leakage-free 5-fold cross-validation (`KFold` with `Pipeline` preprocessing).
+* **Size & Sampling:** `114,000` raw rows across `114` genres → deduplicated by `track_id` to `89,741` unique tracks → `10,000` random sample (`random_state=17`) used for training and cross-validation.
+* **Validation:** Random 75/25 train-test split (`7,500` train / `2,500` test, `random_state=17`) and leakage-free 5-fold cross-validation (`KFold(n_splits=5, shuffle=True, random_state=17)` with `SimpleImputer` inside `Pipeline`).
 
 ### Key Results (Part B – Energy Prediction)
-* **Best Model:** `HistGradientBoostingRegressor` achieved the lowest 5-fold CV RMSE (**0.099**) and highest test **$R^2$ (0.859)** (test RMSE `0.097`), outperforming Random Forest (CV RMSE `0.104`, test $R^2$ `0.836`), Ridge Regression (CV RMSE `0.115`, test $R^2$ `0.806`), Decision Tree depth 3 (CV RMSE `0.147`), and Baseline (CV RMSE `0.257`).
-* **Top Predictors:** `loudness` and `acousticness` are the most dominant audio features driving song energy, while adding `track_genre` and proper categorical encoding reduces large errors (`|residual| > 0.20`) to **118 / 2,500** tracks.
-* **Business Threshold:** Tightening the regression warning band to `0.40 – 0.75` raises out-of-spec recall to **0.93** (`precision = 0.62`, only 69 false negatives out of 970 out-of-spec songs), achieving higher precision at the same 0.93 recall than a direct `RandomForestClassifier` (`precision = 0.58`).
+* **Best Model:** Random Forest achieved the lowest 5-fold CV mean RMSE (**0.105**, folds `0.102 – 0.108`) and highest test **$R^2$ (0.834)** (test RMSE `0.105`, MAE `0.079`), outperforming Multiple Linear Regression (CV RMSE `0.130`, test $R^2$ `0.748`), Decision Tree depth 3 (CV RMSE `0.147`, test $R^2$ `0.680`), and Baseline (CV RMSE `0.257`).
+* **Top Predictors & Multicollinearity:** No numeric feature pair exceeded `|r| > 0.90` on the training set (`0` dropped, `12` kept). Both Linear Regression and Random Forest strongly agree on `loudness` and `acousticness` as the top two drivers of song energy.
+* **Errors & Business Threshold:** Mean residual is `0.0003`, with `161 / 2,500` tracks missed by more than `0.20`. Tightening the warning band to `0.40 – 0.75` raises out-of-spec recall from `0.65` to **0.90** (`precision = 0.63`, reducing false negatives from `343` to `99` out of `970` out-of-spec tracks).
 
 ### How to Download & Run
 1. **Clone the repository** (or click `Code` → `Download ZIP` and extract it):
@@ -33,17 +33,17 @@ This project explores Spotify audio features using leakage-free regression pipel
    ```bash
    python Spotify.py
    ```
-   *(Pass `--no-show` to save updated charts to `images/` without opening interactive plot windows. Make sure `dataset.csv` is in the same folder as `Spotify.py`.)*
+   *(Pass `--no-show` to save updated charts to `images/` without opening plot windows. Make sure `dataset.csv` is in the same folder as `Spotify.py`.)*
 
 ### Tested Environment
 * **Python:** `3.14.6` (Anaconda)
 * **Libraries:** `pandas 3.0.6`, `numpy 2.4.6`, `scikit-learn 1.9.1`, `matplotlib 3.11.0`
 
 ### Visual Results
-**Part B – Energy Prediction (HistGradientBoosting):**
+**Part B – Energy Prediction (Random Forest):**
 ![Energy Prediction Results](images/energy_results.png)
 
-**Part A – Popularity Prediction (HistGradientBoosting):**
+**Part A – Popularity Prediction (Random Forest):**
 ![Popularity Prediction Results](images/popularity_results.png)
 
 ---
@@ -51,19 +51,19 @@ This project explores Spotify audio features using leakage-free regression pipel
 ## 🇹🇷 Türkçe
 
 ### Proje Özeti
-Bu proje, Python ve `scikit-learn` `Pipeline` yapısı kullanarak Spotify ses özellikleri üzerinde veri sızıntısız regresyon modelleri geliştirmeyi amaçlar ve iki ana bölümden oluşur:
-1. **Bölüm A – Popülerlik Tahmini:** Bir şarkının popülerliğinin ses özellikleri ve müzik türü (`track_genre`, `explicit`, one-hot kodlu `key` ve `time_signature`) ile ne ölçüde tahmin edilebileceği test edildi. Tür bilgisi eklendikten sonra dahi test performansı **$R^2 = 0.332$** (`HistGradientBoosting`, RMSE `16.789`) — sıfır popülerlik yığılması (`popularity == 0`, örneklemin %10.7'si) hariç tutulduğunda ise **$R^2 = 0.401$** — seviyesinde kaldı; bu da popülerlikte dış etkenlerin (sanatçı bilinirliği, pazarlama, trendler) baskın olduğunu gösterdi.
-2. **Bölüm B – Enerji Tahmini (Kafe Çalma Listesi Kontrolü):** Hedef değişken `energy` olarak güncellenerek gündüz kafeleri için otomatik bir çalma listesi filtresi kuruldu. Yeni/bilinmeyen şarkıların da değerlendirilebilmesi için `popularity` girdi olarak kullanılmadı. Amaç, şarkıları `0.30 – 0.85` enerji aralığında tutarak ortamın ne fazla sıkıcı ne de rahatsız edici olmasını sağlamaktır.
+Bu proje, `ACM 465 · Assignment 2` kapsamındaki 8 bölümlük regresyon iş akışını Python kullanarak Spotify ses özellikleri üzerinde uygular ve iki ana bölümden oluşur:
+1. **Bölüm A – Popülerlik Tahmini:** Bir şarkının popülerliğinin yalnızca 13 sayısal ses özelliğinden tahmin edilip edilemeyeceği test edildi. Zayıf ilişki çıkması (Random Forest **$R^2 = 0.114$**, RMSE `19.333`, örneklemin %10.7'sinde `popularity == 0`), popülerliğin ses verilerinden çok dış etkenlere (pazarlama, sanatçı bilinirliği, trendler) bağlı olduğunu gösterdi.
+2. **Bölüm B – Enerji Tahmini (Kafe Çalma Listesi Kontrolü):** Hedef değişken `energy` olarak güncellenip yeni şarkılar için bilinmeyecek olan `popularity` çıkarılarak yalnızca 12 fiziksel ses özelliğiyle gündüz kafeleri için otomatik çalma listesi filtresi kuruldu. Amaç, şarkıları `0.30 – 0.85` enerji aralığında tutarak ortamın ne fazla sıkıcı ne de rahatsız edici olmasını sağlamaktır.
 
 ### Veri Seti
 * **Kaynak:** [Kaggle – Spotify Tracks Dataset](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset) (Maharshi Pandya)
-* **Boyut ve Örnekleme:** `114` farklı müzik türünden `114.000` ham satır → `track_id` bazında tekilleştirme sonrası `89.741` benzersiz şarkı → hızlı ve tekrarlanabilir eğitim/çapraz doğrulama için `10.000` rastgele örneklem (`random_state=17`).
-* **Doğrulama:** Rastgele %75/%25 eğitim-test bölmesi (`7.500` eğitim / `2.500` test) ve `Pipeline` içinde veri sızıntısız 5-katlı çapraz doğrulama (`KFold`).
+* **Boyut ve Örnekleme:** `114` farklı müzik türünden `114.000` ham satır → `track_id` bazında tekilleştirme sonrası `89.741` benzersiz şarkı → eğitim ve çapraz doğrulama için `10.000` rastgele örneklem (`random_state=17`).
+* **Doğrulama:** Rastgele %75/%25 eğitim-test bölmesi (`7.500` eğitim / `2.500` test, `random_state=17`) ve `Pipeline` içinde `SimpleImputer` ile veri sızıntısız 5-katlı çapraz doğrulama (`KFold(n_splits=5, shuffle=True, random_state=17)`).
 
 ### Temel Sonuçlar (Bölüm B – Enerji Tahmini)
-* **En İyi Model:** `HistGradientBoostingRegressor`, 5-katlı çapraz doğrulamada en düşük ortalama RMSE (**0.099**) ve en yüksek test **$R^2$ (0.859)** (test RMSE `0.097`) değerine ulaşarak Random Forest (CV RMSE `0.104`, test $R^2$ `0.836`), Ridge Regresyon (CV RMSE `0.115`, test $R^2$ `0.806`), Karar Ağacı derinlik 3 (CV RMSE `0.147`) ve Baseline (CV RMSE `0.257`) modellerini geride bıraktı.
-* **En Etkili Özellikler:** Enerji tahmininde en belirleyici ses değişkenleri `loudness` (ses yüksekliği) ve `acousticness` (akustiklik) oldu; `track_genre` ve doğru kategorik kodlama ile büyük hatalar (`|hata| > 0.20`) **118 / 2.500** şarkıya düştü.
-* **İş Kararı:** Uyarı bandını `0.40 – 0.75` aralığına daraltmak yakalama oranını (recall) **0.93**'e çıkarır (`precision = 0.62`, 970 uygunsuz şarkıdan yalnızca 69 kaçak) ve aynı 0.93 recall düzeyinde doğrudan ikili sınıflandırıcıdan (`RandomForestClassifier`, `precision = 0.58`) daha yüksek kesinlik sağlar.
+* **En İyi Model:** Random Forest, 5-katlı çapraz doğrulamada en düşük ortalama RMSE (**0.105**, katmanlar `0.102 – 0.108`) ve en yüksek test **$R^2$ (0.834)** (test RMSE `0.105`, MAE `0.079`) değerine ulaşarak Çoklu Doğrusal Regresyon (CV RMSE `0.130`, test $R^2$ `0.748`), Karar Ağacı derinlik 3 (CV RMSE `0.147`, test $R^2$ `0.680`) ve Baseline (CV RMSE `0.257`) modellerini geride bıraktı.
+* **En Etkili Özellikler ve Çoklu Doğrusal Bağlantı:** Eğitim setinde `|r| > 0.90` eşiğini aşan hiçbir değişken çifti bulunmadı (`0` çıkarıldı, `12` korundu). Hem Doğrusal Regresyon hem de Random Forest, enerjiyi belirleyen en baskın iki özellik olarak `loudness` ve `acousticness` üzerinde uzlaştı.
+* **Hatalar ve İş Kararı:** Ortalama hata `0.0003` olup `161 / 2.500` şarkıda `0.20`'nin üzerinde sapma görüldü. Uyarı bandını `0.40 – 0.75` aralığına daraltmak yakalama oranını (recall) `0.65`'ten **0.90**'a çıkarır (`precision = 0.63`, 970 uygunsuz şarkıdaki kaçak sayısı `343`'ten `99`'a iner).
 
 ### Nasıl İndirilir ve Çalıştırılır?
 1. **Projeyi indirin** (veya sağ üstteki `Code` → `Download ZIP` ile indirip klasöre çıkarın):
@@ -86,8 +86,8 @@ Bu proje, Python ve `scikit-learn` `Pipeline` yapısı kullanarak Spotify ses ö
 * **Kütüphaneler:** `pandas 3.0.6`, `numpy 2.4.6`, `scikit-learn 1.9.1`, `matplotlib 3.11.0`
 
 ### Görsel Sonuçlar
-**Bölüm B – Enerji Tahmini (HistGradientBoosting):**
+**Bölüm B – Enerji Tahmini (Random Forest):**
 ![Enerji Tahmini Sonuçları](images/energy_results.png)
 
-**Bölüm A – Popülerlik Tahmini (HistGradientBoosting):**
+**Bölüm A – Popülerlik Tahmini (Random Forest):**
 ![Popülerlik Tahmini Sonuçları](images/popularity_results.png)
