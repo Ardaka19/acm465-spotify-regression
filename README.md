@@ -24,7 +24,7 @@ This project explores Spotify audio features using the 8-section regression work
 * `dataset.csv` — Spotify Tracks Dataset (`114,000` rows across `114` genres).
 * `ACM465_Assignment2_Arda_Kalkan.pdf` — Academic report covering methodology, rubric answers, visual results, and console output.
 * `requirements.txt` — Required Python dependencies.
-* `images/` — Generated charts (`correlation_matrix.png`, `energy_results.png`, `popularity_results.png`).
+* `images/` — Generated charts in Turkish (`correlation_matrix.png`, `energy_results.png`, `popularity_results.png`) and English (`*_en.png` variants used below).
 
 ### How to Download & Run
 1. **Clone the repository** (or click `Code` → `Download ZIP` and extract it):
@@ -48,13 +48,13 @@ This project explores Spotify audio features using the 8-section regression work
 
 ### Visual Results
 **Part B – Energy Prediction (Random Forest):**
-![Energy Prediction Results](images/energy_results.png)
+![Energy Prediction Results](images/energy_results_en.png)
 
 **Part B – Training-Set Correlation Matrix (Energy + 12 Physical Features):**
-![Correlation Matrix](images/correlation_matrix.png)
+![Correlation Matrix](images/correlation_matrix_en.png)
 
 **Part A – Popularity Prediction (Random Forest):**
-![Popularity Prediction Results](images/popularity_results.png)
+![Popularity Prediction Results](images/popularity_results_en.png)
 
 ---
 
