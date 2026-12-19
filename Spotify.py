@@ -204,6 +204,68 @@ def run_part_b_energy(df):
         coef.sort_values(key=abs, ascending=False).head(5).round(3).to_dict(),
     )
 
+    # Grafik: Eğitim Seti Korelasyon Matrisi (Enerji + 12 Fiziksel Özellik, n = 7,500)
+    corr_order = [
+        "energy", "loudness", "acousticness", "valence", "danceability",
+        "instrumentalness", "speechiness", "liveness", "tempo",
+        "duration_ms", "key", "mode", "time_signature",
+    ]
+    corr_labels = [
+        "energy (target)", "loudness", "acousticness", "valence", "danceability",
+        "instrumental", "speechiness", "liveness", "tempo",
+        "duration_ms", "key", "mode", "time_sig",
+    ]
+    full_corr = pd.concat([y_train.rename("energy"), X_train], axis=1).corr()
+    full_corr = full_corr.loc[corr_order, corr_order]
+
+    fig_corr, ax_corr = plt.subplots(figsize=(9.5, 7.8))
+    im = ax_corr.imshow(full_corr.to_numpy(), cmap="RdYlGn", vmin=-1.0, vmax=1.0)
+
+    n_cols = len(corr_order)
+    ax_corr.set_xticks(np.arange(n_cols))
+    ax_corr.set_yticks(np.arange(n_cols))
+    ax_corr.set_xticklabels(corr_labels, rotation=42, ha="right", fontsize=9.5)
+    ax_corr.set_yticklabels(corr_labels, fontsize=9.5)
+    ax_corr.get_xticklabels()[0].set_color("#15803d")
+    ax_corr.get_xticklabels()[0].set_fontweight("bold")
+    ax_corr.get_yticklabels()[0].set_color("#15803d")
+    ax_corr.get_yticklabels()[0].set_fontweight("bold")
+
+    ax_corr.set_xticks(np.arange(-0.5, n_cols, 1), minor=True)
+    ax_corr.set_yticks(np.arange(-0.5, n_cols, 1), minor=True)
+    ax_corr.grid(which="minor", color="white", linestyle="-", linewidth=1.4)
+    ax_corr.tick_params(which="minor", bottom=False, left=False)
+
+    ax_corr.axhline(0.5, color="#15803d", linewidth=2.2)
+    ax_corr.axvline(0.5, color="#15803d", linewidth=2.2)
+
+    vals = full_corr.to_numpy()
+    for i in range(n_cols):
+        for j in range(n_cols):
+            val = vals[i, j]
+            text_color = "white" if abs(val) >= 0.55 else "#0f172a"
+            weight = "bold" if (i == 0 or j == 0) and (abs(val) >= 0.24 or i == j) else "normal"
+            ax_corr.text(
+                j, i, f"{val:.2f}",
+                ha="center", va="center",
+                color=text_color, fontsize=8.5, fontweight=weight,
+            )
+
+    cbar = fig_corr.colorbar(im, ax=ax_corr, fraction=0.046, pad=0.03)
+    cbar.set_label("Pearson Correlation (r)", fontsize=10, color="#1e293b")
+
+    ax_corr.set_title(
+        f"Bölüm B: Eğitim Seti Korelasyon Matrisi (n = {len(y_train):,} · Enerji + {len(features)} Fiziksel Özellik)",
+        fontsize=11.5,
+        fontweight="bold",
+        pad=12,
+        color="#0f172a",
+    )
+    plt.tight_layout()
+
+    IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+    fig_corr.savefig(IMAGES_DIR / "correlation_matrix.png", dpi=150, bbox_inches="tight")
+
     # 5 · Ağaçlar ve ormanlar
     print("\n5   Trees and random forest")
     tree3 = DecisionTreeRegressor(max_depth=3, random_state=RANDOM_STATE).fit(X_train, y_train)
